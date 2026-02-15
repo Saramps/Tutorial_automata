@@ -1,0 +1,66 @@
+using gold.structures.automaton.*
+using gold.visualization.automaton.*
+
+procedure main(args:String[]) begin
+    Q := {"ParA", "ParB", "ParC", "ImparA", "ImparB", "ImparC"}
+    Σ := {'0','1','2'}
+    q := "ParA"
+    F := {"ImparA"}
+    A := GDeterministicAutomaton(Q, Σ, q, F, δ)
+    GAutomataFrame.show(A)
+end
+
+function δ(q, s) begin
+    if q == "ParA" then
+        if s == '0' then 
+            return "ParA"
+        end
+        if s == '1' then 
+            return "ImparA"
+        end
+        return "ParB"
+    end
+    if q == "ParB" then
+        if s == '0' then 
+            return "ParB"
+        end
+        if s == '1' then 
+            return "ImparB"
+        end
+        return "ParC"
+    end
+    if q == "ParC" then
+        if s == '0' then 
+            return "ParC"
+        end
+        if s == '1' then 
+            return "ImparC"
+        end
+        return "ParA"
+    end
+    if q == "ImparA" then
+        if s == '0' then 
+            return "ImparA"
+        end
+        if s == '1' then 
+            return "ParA"
+        end
+        return "ImparB"
+    end
+    if q == "ImparB" then
+        if s == '0' then 
+            return "ImparB"
+        end
+        if s == '1' then 
+            return "ParB"
+        end
+        return "ImparC"
+    end
+    if s == '0' then 
+        return "ImparC"
+    end
+    if s == '1' then 
+        return "ParC"
+    end
+    return "ImparA"
+end
